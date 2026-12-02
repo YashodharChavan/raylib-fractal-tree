@@ -4,17 +4,17 @@ const g = require("./geometry");
 const windowWidth = 800;
 const windowHeight = 600;
 
-function setup() {
+const setup = () => {
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(windowWidth, windowHeight, "FRACTRAL TREE");
     r.SetTargetFPS(60);
-}
+};
 
-function isRunning() {
+const isRunning = () => {
     return !r.WindowShouldClose();
-}
+};
 
-function drawFractralTree(
+const drawFractralTree = (
     depth,
     thickness,
     degrees,
@@ -22,7 +22,7 @@ function drawFractralTree(
     degreeDifference,
     startX,
     startY,
-) {
+) => {
     if (depth < 0) return;
 
     const endXLeft = g.getEndX(startX, degrees, length);
@@ -66,9 +66,9 @@ function drawFractralTree(
         endXRight,
         endYRight,
     );
-}
+};
 
-function draw() {
+const draw = () => {
     r.BeginDrawing();
 
     const details = {
@@ -77,7 +77,6 @@ function draw() {
         length: 150,
         degreeDifference: 30,
     };
-
 
     const startX = windowWidth / 2;
     const startY = (9 * windowHeight) / 10;
@@ -93,13 +92,13 @@ function draw() {
     );
 
     r.EndDrawing();
-}
+};
 
-function update() {}
+const update = () => {};
 
-function tearDown() {
+const tearDown = () => {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     setup,
